@@ -1,7 +1,7 @@
 import { EsquemaDeLaRed } from '../componentes/EsquemaDeLaRed.tsx'
 import { GuiaDelPaso } from '../componentes/GuiaDelPaso.tsx'
 import { TituloDeVista } from '../componentes/Figura.tsx'
-import { DIAMETROS_INTERNOS_MM, nodoAdmiteCamara, presupuestoDeLaRed, recorridoHasta, tramosAfectados, type CambioDeRed, type RiegoDelSector } from '@riego/calculo'
+import { DIAMETROS_INTERNOS_MM, longitudDeLosTramos, nodoAdmiteCamara, presupuestoDeLaRed, recorridoHasta, tramosAfectados, type CambioDeRed, type RiegoDelSector } from '@riego/calculo'
 import { useMutation } from '@tanstack/react-query'
 import { useMemo, useState } from 'react'
 import { api } from '../api/cliente.ts'
@@ -129,12 +129,7 @@ export function Paso5({ proyectoId, alPerderlo, alIrAlPaso }: PropsDelPaso) {
     const tramos = d.red.tramos.filter((t) => t.id.startsWith('conduccion'))
     if (tramos.length === 0) return null
     const soloLaConduccion = presupuestoDeLaRed({ red: { ...d.red, tramos, emisores: [], elementos: {} }, emisor: { codigo: '', coeficienteK: 0 }, precios: precios.data })
-    const porId = new Map(d.red.nodos.map((n) => [n.id, n]))
-    const largoM = tramos.reduce((suma, t) => {
-      const a = porId.get(t.desde)
-      const b = porId.get(t.hasta)
-      return a && b ? suma + Math.hypot(b.x - a.x, b.y - a.y, b.z - a.z) : suma
-    }, 0)
+    const largoM = longitudDeLosTramos(d.red.nodos, tramos)
     return { costo: soloLaConduccion.total, parte: soloLaConduccion.total / d.presupuesto.total, largoM, diametros: [...new Set(tramos.map((t) => t.diametroInternoMm))] }
   })()
 

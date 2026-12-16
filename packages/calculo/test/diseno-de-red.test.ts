@@ -201,3 +201,16 @@ describe('generarRed', () => {
     expect(tiempos.sort((a, b) => a - b)[2]!).toBeLessThan(200)
   })
 })
+
+describe('longitudDeLosTramos', () => {
+  it('suma el largo de cada tramo con su desnivel y omite los que no tienen nodos', async () => {
+    const { longitudDeLosTramos } = await import('../src/index')
+    const nodos = [
+      { id: 'A', x: 0, y: 0, z: 0 },
+      { id: 'B', x: 3, y: 4, z: 0 },
+      { id: 'C', x: 3, y: 4, z: 12 },
+    ]
+    expect(longitudDeLosTramos(nodos, [{ desde: 'A', hasta: 'B' }, { desde: 'B', hasta: 'C' }])).toBe(17)
+    expect(longitudDeLosTramos(nodos, [{ desde: 'A', hasta: 'X' }])).toBe(0)
+  })
+})

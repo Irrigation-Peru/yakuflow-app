@@ -54,7 +54,7 @@ const FORMULAS = [
 for (const archivo of archivos(join(raiz, 'apps', 'web', 'src', 'pantallas'), ['.ts', '.tsx'])) {
   const lineas = readFileSync(archivo, 'utf8').split('\n')
   lineas.forEach((linea, i) => {
-    if (/^\s*(\/\/|\*)/.test(linea)) return
+    if (/^\s*(\/\/|\/\*|\*)/.test(linea)) return
     for (const [patron, que] of FORMULAS) {
       if (patron.test(linea)) problemas.push(`${relative(raiz, archivo)}:${i + 1} tiene una ${que}; el cálculo va en packages/calculo`)
     }
