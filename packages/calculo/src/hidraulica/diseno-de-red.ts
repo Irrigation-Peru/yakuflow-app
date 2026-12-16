@@ -193,6 +193,16 @@ function repartirEnSectores(emisoresPorLateral: readonly number[], turnos: numbe
 /** Parte un tramo más largo que el máximo del método en partes iguales que sí lo cumplen. */
 const partesDelTramo = (largoM: number) => Math.max(1, Math.ceil(largoM / LONGITUD_MAXIMA_TRAMO_M))
 
+/** Largo total, en metros, de un grupo de tramos de la red, medido sobre el terreno (con el desnivel). */
+export function longitudDeLosTramos(nodos: readonly Nodo[], tramos: readonly Pick<Tramo, 'desde' | 'hasta'>[]): number {
+  const porId = new Map(nodos.map((n) => [n.id, n]))
+  return tramos.reduce((suma, t) => {
+    const a = porId.get(t.desde)
+    const b = porId.get(t.hasta)
+    return a && b ? suma + Math.hypot(b.x - a.x, b.y - a.y, b.z - a.z) : suma
+  }, 0)
+}
+
 export function generarRed(entrada: EntradaDisenoDeRed): DisenoDeRed {
   const {
     contorno,
