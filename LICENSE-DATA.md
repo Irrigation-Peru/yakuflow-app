@@ -16,6 +16,6 @@ Sources that must be credited when the data are reused:
 
 ## Generated networks and results: CC BY 4.0
 
-`entrenamiento/data/redes_generadas.csv`, produced by the calculation module in this repository, and the files in
+`entrenamiento/data/redes_generadas.csv` and `entrenamiento/data/sitios-cultivos.csv`, produced by the calculation module, and the files in
 `entrenamiento/resultados` are released under the Creative Commons Attribution 4.0 International license:
 https://creativecommons.org/licenses/by/4.0/

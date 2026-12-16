@@ -130,9 +130,19 @@ azar; frente a la regla, +24,9 [19,5; 30,2] y +22,7 [18,4; 27,0]. Las figuras so
 
 `scripts/p9_tabla_paper.py` produce `resultados/tabla4_paper.{txt,json}`: el bosque contra la tabla por altitud, el
 cultivo más común, la regla del catálogo y el bosque sintético previo, con IC por remuestreo de celdas. Necesita además
-`sitios-cultivos.csv`, el conjunto sintético del modelo previo, que no se conserva en este repositorio; sin él, la fila del
-bosque sintético no se puede regenerar. Los scripts auxiliares `altitud_catalogo.py`, `diag_regla_por_condicion.mts` y
-`regla_corregida.mts` diagnostican por qué la regla declara sin cultivo apto el 16,5 % de los lugares.
+`data/sitios-cultivos.csv`, el conjunto sintético con que se entrenó el modelo previo (12 000 sitios, semilla 20261029).
+
+La fila de la regla del catálogo se calcula con el módulo de `packages/calculo` de esta versión. Las columnas `top3Regla` e
+`indiceMejorRegla` de `data/ena2024_sitio_cultivo.csv` son de una versión anterior de la regla, así que antes se recalculan:
+
+```bash
+npx tsx scripts/regla_corregida.mts data .. regla.json
+python -I scripts/regla_vigente_csv.py data/ena2024_sitio_cultivo.csv regla.json ena_regla_vigente.csv
+python -I scripts/p9_tabla_paper.py ena_regla_vigente.csv data/sitios-cultivos.csv resultados/tabla4_paper.txt resultados/tabla4_paper.json
+```
+
+`altitud_catalogo.py` y `diag_regla_por_condicion.mts` diagnostican por qué la regla anterior declaraba sin cultivo apto
+el 16,5 % de los lugares.
 `data/piloto/` guarda la climatología de POWER y los sitios del piloto que usan esos scripts (pasar `data` como carpeta).
 
 Entorno probado: Python 3.13 con NumPy 2.5, scikit-learn 1.9, skl2onnx 1.20, SciPy y matplotlib.

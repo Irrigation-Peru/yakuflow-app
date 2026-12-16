@@ -5,16 +5,16 @@ Estrategia                  Primera cosechada  Cosechas entre las tres   Ventaja
 Bosque con datos reales                 88.2%                    83.8%   —
 Tabla por altitud                       86.4%                    83.0%    +1.8 pp ( +0.6 a  +3.3)             +0.8 pp ( -0.5 a  +2.2)
 Cultivo más común                       66.0%                    81.1%   +22.2 pp (+18.0 a +26.4)             +2.7 pp ( +1.2 a  +4.3)
-Regla del catálogo                      41.5%                    43.3%   +46.8 pp (+43.0 a +50.4)            +40.6 pp (+35.4 a +45.1)
+Regla del catálogo                      29.9%                    36.0%   +58.3 pp (+54.1 a +62.2)            +47.8 pp (+41.8 a +52.9)
 Bosque sintético previo                 21.8%                    44.6%   +66.5 pp (+62.8 a +70.1)            +39.2 pp (+33.2 a +45.8)
 
-La regla del catálogo declara sin cultivo apto el 16.5 % de los lugares.
+La regla del catálogo declara sin cultivo apto el 0.0 % de los lugares.
 
 Primera cosechada por pliegue (media ± desviación estándar de los 5 pliegues):
   Bosque con datos reales     88.1 ±  2.4   ['90.0', '90.5', '88.6', '84.7', '86.8']
   Tabla por altitud           86.2 ±  3.1   ['90.2', '86.2', '88.1', '82.2', '84.6']
   Cultivo más común           66.2 ±  6.5   ['67.0', '72.7', '62.6', '57.0', '71.6']
-  Regla del catálogo          41.8 ±  4.7   ['42.0', '37.4', '36.9', '47.8', '45.0']
+  Regla del catálogo          30.3 ±  5.2   ['31.1', '24.0', '25.9', '34.9', '35.7']
   Bosque sintético previo     21.9 ±  2.7   ['20.9', '19.7', '20.2', '22.5', '26.4']
 
 Cosechas registradas en los lugares del conjunto: 49979

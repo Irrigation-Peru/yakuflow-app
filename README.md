@@ -1,7 +1,7 @@
 # YakuFlow
 
-Code, data and results for the paper *A Web Application with a Random Forest and a Surrogate Model for
-Cropping-Season Project Formulation: Design and Verification* (Tongo Alejandro, Sosa Colca and Rosales Caururu,
+Code, data and results for the paper *YakuFlow: A Verified Browser-Based Tool for Cropping-Season Project
+Formulation with a Surrogate Model for Irrigation-Design Selection* (Tongo Alejandro, Sosa Colca and Rosales Caururu,
 Universidad Peruana de Ciencias Aplicadas).
 
 The application guides agronomy students through the nine steps of a cropping-season project, from the site
